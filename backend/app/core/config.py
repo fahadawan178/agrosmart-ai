@@ -9,11 +9,11 @@ load_dotenv(BACKEND_DIR / ".env")
 
 
 def _normalize_database_url(url: str) -> str:
-   if url.startswith("postgres://"):
-    url = "postgresql+psycopg2://" + url[len("postgres://"):]
-elif url.startswith("postgresql://"):
-    url = "postgresql+psycopg2://" + url[len("postgresql://"):]
-return url
+    if url.startswith("postgres://"):
+        url = "postgresql+psycopg2://" + url[len("postgres://"):]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+psycopg2://" + url[len("postgresql://"):]
+    return url
 
 
 class Settings:
